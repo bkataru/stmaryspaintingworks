@@ -409,6 +409,19 @@ section {
   color: var(--color-primary-dark);
 }
 
+/* Non-breaking digits stay together at ordinary sizes. At extreme zoom the
+   already-docked Call button carries the action; long numbers can break. */
+@media (width < 195px) {
+  .cta-links a[href^="tel:"] {
+    font-size: 0;
+  }
+
+  .cta-links a[href^="tel:"]::after {
+    content: "Call us";
+    font-size: 1rem;
+  }
+}
+
 .contact-section .cta-links a {
   color: var(--color-inverse-link);
 }
