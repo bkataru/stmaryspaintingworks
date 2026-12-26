@@ -22,33 +22,46 @@ const siteRoot = new URL("/", Astro.site).href;
 const ogImage = new URL(OG_IMAGE, Astro.site).href;
 const schema = {
   "@context": "https://schema.org",
-  "@type": "HousePainter",
-  "@id": siteRoot + "#business",
-  name: BRAND_LEGAL,
-  alternateName: BRAND_SHORT,
-  description,
-  url: canonical,
-  image: ogImage,
-  telephone: PHONE_E164,
-  foundingDate: String(SINCE_YEAR),
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: ADDRESS,
-    addressLocality: "Bangalore",
-    postalCode: "560008",
-    addressCountry: "IN",
-  },
-  geo: { "@type": "GeoCoordinates", latitude: LAT, longitude: LNG },
-  openingHoursSpecification: [
+  "@graph": [
     {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
-      opens: "07:00",
-      closes: "21:00",
+      "@type": "HousePainter",
+      "@id": siteRoot + "#business",
+      name: BRAND_LEGAL,
+      alternateName: BRAND_SHORT,
+      description,
+      url: canonical,
+      image: ogImage,
+      telephone: PHONE_E164,
+      foundingDate: String(SINCE_YEAR),
+      address: {
+        "@type": "PostalAddress",
+        streetAddress: ADDRESS,
+        addressLocality: "Bangalore",
+        postalCode: "560008",
+        addressCountry: "IN",
+      },
+      geo: { "@type": "GeoCoordinates", latitude: LAT, longitude: LNG },
+      openingHoursSpecification: [
+        {
+          "@type": "OpeningHoursSpecification",
+          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+          opens: "07:00",
+          closes: "21:00",
+        },
+      ],
+      areaServed: ["Ulsoor", "Bangalore", "India"],
+      sameAs: [JUSTDIAL_URL],
+    },
+    {
+      "@type": "WebSite",
+      "@id": siteRoot + "#website",
+      name: BRAND_SHORT,
+      alternateName: BRAND_LEGAL,
+      url: siteRoot,
+      inLanguage: "en",
+      publisher: { "@id": siteRoot + "#business" },
     },
   ],
-  areaServed: ["Ulsoor", "Bangalore", "India"],
-  sameAs: [JUSTDIAL_URL],
 };
 ---
 
@@ -76,7 +89,8 @@ const schema = {
     <meta name="twitter:title" content={HEAD_TITLE} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="168x168" href="/favicon-168.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <meta name="apple-mobile-web-app-capable" content="yes" />

@@ -4,12 +4,13 @@ Run from the repository root:
 
     python scripts/make-brand-assets.py
 
-The script is idempotent: rerunning it rewrites the same seven files with the
+The script is idempotent: rerunning it rewrites the same eight files with the
 same bytes. It only writes to public/ and only reads assets/logo.png.
 
 Outputs (all under public/):
     logo-accent.png       96x96 transparent crop of the halo portrait
     favicon.svg           vector navy tile, gold ring, white S
+    favicon-168.png       168x168 raster fallback for search and browsers
     apple-touch-icon.png  180x180
     icon-192.png          192x192
     icon-512.png          512x512
@@ -175,6 +176,7 @@ def main():
     (PUBLIC / "favicon.svg").write_text(favicon_svg(), encoding="utf-8")
 
     for name, size in (
+        ("favicon-168.png", 168),
         ("apple-touch-icon.png", 180),
         ("icon-192.png", 192),
         ("icon-512.png", 512),
@@ -185,6 +187,7 @@ def main():
 
     print("logo-accent.png      96x96")
     print("favicon.svg          vector (64x64 viewBox)")
+    print("favicon-168.png      168x168")
     print("apple-touch-icon.png 180x180")
     print("icon-192.png         192x192")
     print("icon-512.png         512x512")

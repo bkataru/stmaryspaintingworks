@@ -90,7 +90,8 @@ Never place a `.webp` file in `public/gallery/` — the weight check fails on st
 ## Regenerating brand assets
 
 `python scripts/make-brand-assets.py` derives the site's icons and social image
-from the logo. It writes `public/favicon.svg`, `public/apple-touch-icon.png`
+from the logo. It writes `public/favicon.svg`, `public/favicon-168.png` (a
+stable, crawlable raster fallback for search), `public/apple-touch-icon.png`
 (180x180), `public/icon-192.png`, `public/icon-512.png` and `public/og.jpg`
 (1200x630, kept under 200 KB). Run it whenever the logo or the brand marks
 change, then rebuild.

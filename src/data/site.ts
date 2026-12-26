@@ -8,7 +8,7 @@ export const WA_BASE = "https://wa.me/919731670742?text=";
 
 export const HOURS_SHORT = "7 AM–9 PM";
 export const HOURS_NOTE = "WhatsApp anytime; replies 7 AM–9 PM";
-export const HERO_HOURS = "Open 7 AM–9 PM, every day · WhatsApp anytime";
+export const HERO_HOURS = "Open every day, 7 AM–9 PM";
 
 export const OWNER = "Jay";
 export const SINCE_YEAR = 1980;
@@ -34,7 +34,7 @@ export const OG_IMAGE_ALT =
 
 export const HEAD_TITLE = "House painters in Ulsoor, Bangalore | St. Mary’s Painting Works";
 export const SITE_DESCRIPTION =
-  "Since 1980, painting and home repairs in Ulsoor, Bangalore. Home interiors, patch work, tiling, plumbing, electricals, roof leakage fixing, outside structure work, Deco Paints and Asian and MRF PU polishing. Call or WhatsApp.";
+  "Painting and home repairs for homes and offices across Bangalore, including Ulsoor. Jay visits before quoting. Since 1980. Call or WhatsApp.";
 export const THEME_COLOR = "#0B1F3A";
 
 export interface ServiceGroup {

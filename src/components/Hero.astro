@@ -1,5 +1,5 @@
 ---
-import { PHONE_TEL, PHONE_DISPLAY, HERO_HOURS, AREA_SHORT, OWNER, waLink } from "../data/site";
+import { PHONE_TEL, HERO_HOURS, AREA_SHORT, OWNER, waLink } from "../data/site";
 
 const PHONE_PATH =
   "M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z";
@@ -12,7 +12,7 @@ const CHAT_PATH =
     <div>
       <h1>Painting, repairs and finishing for flats, houses and offices.</h1>
       <p class="hero-sub">
-        {OWNER} visits the site, then quotes after he has seen the job. Own crews, no brokers.
+        {OWNER} assesses the work on site before quoting. Own crews, no brokers.
       </p>
       <div class="btn-row">
         <a class="btn btn-call" href={PHONE_TEL}>
@@ -27,7 +27,7 @@ const CHAT_PATH =
           >
             <path d={PHONE_PATH} />
           </svg>
-          Call&nbsp;{PHONE_DISPLAY}
+          Call&nbsp;{OWNER}&nbsp;for&nbsp;a&nbsp;site&nbsp;visit
         </a>
         <a
           class="btn btn-wa"
@@ -48,7 +48,7 @@ const CHAT_PATH =
           >
             <path d={CHAT_PATH} />
           </svg>
-          WhatsApp us
+          WhatsApp project photos
         </a>
       </div>
       <p class="small hero-meta">{HERO_HOURS}</p>
