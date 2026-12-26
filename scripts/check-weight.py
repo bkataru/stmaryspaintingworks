@@ -69,6 +69,23 @@ try:
 except OSError:
     fail("could not read src/data/site.ts")
 
+# Every published clip needs both its playable file and preview image.
+try:
+    with open(os.path.join(ROOT, "src", "data", "site.ts"), encoding="utf8") as fh:
+        clip_src = fh.read()
+    clip_match = re.search(r"export const CLIPS: ClipEntry\[\] = \[(.*?)\];", clip_src, re.S)
+    if not clip_match:
+        fail("could not find CLIPS block in site.ts")
+    else:
+        resources = re.findall(r'(file|poster): "([^"]+)"', clip_match.group(1))
+        for kind, name in resources:
+            directory = "video" if kind == "file" else "posters"
+            if not os.path.isfile(os.path.join(DIST, directory, name)):
+                fail(f"clip resource missing: {directory}/{name}")
+        print(f"clip resources checked ({len(resources)} video/poster files)")
+except OSError as e:
+    fail(f"could not check clip resources: {e}")
+
 # First-view budget: html + css + preloaded fonts + hero webp. Only the
 # latin faces are preloaded; latin-ext loads on demand, so it is not
 # first-view bytes.

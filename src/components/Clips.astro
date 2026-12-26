@@ -5,6 +5,7 @@ import { CLIPS, PHONE_TEL, PHONE_DISPLAY, waLink } from "../data/site";
 <section id="clips" aria-label="Videos" tabindex="-1">
   <div class="wrap">
     <h2>Watch the work happen</h2>
+    <p class="section-lead">Short, silent clips of preparation, painting and decorative details.</p>
     <div class="clips">
       {CLIPS.map((c) => (
         <figure>
@@ -15,13 +16,15 @@ import { CLIPS, PHONE_TEL, PHONE_DISPLAY, waLink } from "../data/site";
             preload="none"
             poster={`/posters/${c.poster}`}
             src={`/video/${c.file}`}
-            width="480"
-            height="864"
-            aria-label={`${c.caption} (silent clip)`}
+            width={c.width}
+            height={c.height}
+            aria-label={`${c.caption} (${c.seconds}-second silent clip)`}
           >
             <a href={`/video/${c.file}`}>Watch the clip (MP4, silent)</a>
           </video>
-          <figcaption>{c.caption} · silent</figcaption>
+          <figcaption>
+            {c.caption} · {c.seconds}s · silent
+          </figcaption>
         </figure>
       ))}
     </div>

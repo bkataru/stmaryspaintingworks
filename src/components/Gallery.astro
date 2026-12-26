@@ -20,17 +20,14 @@ function srcset(file: string, width: number): string {
   <div class="wrap">
     <p class="section-kicker">Proof of work</p>
     <h2>Past work</h2>
-    <p class="section-lead">Photos of painting and home repair work, and our painters on site.</p>
+    <p class="section-lead">
+      Interiors, exteriors, decorative details and work in progress. Open any photo for its full
+      view.
+    </p>
     <div class="gallery-feature">
       {featured.map((g) => (
         <figure>
-          <a
-            class="tile"
-            href={`/gallery/${g.file}`}
-            target="_blank"
-            rel="noopener"
-            aria-label={g.caption ? `Open the full photo: ${g.caption}` : "Open the full photo"}
-          >
+          <a class="tile" href={`/gallery/${g.file}`} target="_blank" rel="noopener">
             <picture>
               <source
                 srcset={srcset(g.file, g.width)}
@@ -40,7 +37,7 @@ function srcset(file: string, width: number): string {
               <img
                 class={g.contain ? "contain-fit" : undefined}
                 src={`/gallery/${g.file}`}
-                alt=""
+                alt={g.caption ?? g.alt ?? ""}
                 width={g.width}
                 height={g.height}
                 loading="lazy"
@@ -55,13 +52,7 @@ function srcset(file: string, width: number): string {
     <div class="gallery-grid">
       {rest.map((g) => (
         <figure>
-          <a
-            class="tile"
-            href={`/gallery/${g.file}`}
-            target="_blank"
-            rel="noopener"
-            aria-label={g.caption ? `Open the full photo: ${g.caption}` : "Open the full photo"}
-          >
+          <a class="tile" href={`/gallery/${g.file}`} target="_blank" rel="noopener">
             <picture>
               <source
                 srcset={srcset(g.file, g.width)}
@@ -71,7 +62,7 @@ function srcset(file: string, width: number): string {
               <img
                 class={g.contain ? "contain-fit" : undefined}
                 src={`/gallery/${g.file}`}
-                alt=""
+                alt={g.caption ?? g.alt ?? ""}
                 width={g.width}
                 height={g.height}
                 loading="lazy"

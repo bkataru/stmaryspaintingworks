@@ -103,6 +103,7 @@ export const SERVICE_GROUPS: ServiceGroup[] = [
 export interface GalleryEntry {
   file: string;
   caption?: string;
+  alt?: string;
   width: number;
   height: number;
   hero?: boolean;
@@ -111,6 +112,42 @@ export interface GalleryEntry {
 }
 
 export const GALLERY: GalleryEntry[] = [
+  {
+    file: "painter-patterned-wardrobe.jpg",
+    caption: "Painter beside peach-framed wardrobes with patterned panels",
+    width: 1152,
+    height: 648,
+  },
+  {
+    file: "kitchen-cabinets-window.jpg",
+    caption: "Dark lower kitchen cabinets and white cupboards around a window",
+    width: 675,
+    height: 1200,
+  },
+  {
+    file: "white-wall-mouldings.jpg",
+    caption: "White wall mouldings and geometric ceiling lights, with work still in progress",
+    width: 675,
+    height: 1200,
+  },
+  {
+    file: "patterned-wardrobe-detail.jpg",
+    caption: "Patterned wardrobe doors, mirror and overhead cupboards during interior work",
+    width: 1200,
+    height: 675,
+  },
+  {
+    file: "kitchen-sink-tall-cabinet.jpg",
+    caption: "Kitchen sink beside a tall glazed cabinet and white overhead cupboards",
+    width: 675,
+    height: 1200,
+  },
+  {
+    file: "white-raised-panel.jpg",
+    caption: "White panel with raised rectangular moulding",
+    width: 1152,
+    height: 648,
+  },
   {
     file: "hero-finished-exterior.jpg",
     caption:
@@ -188,6 +225,7 @@ export const GALLERY: GalleryEntry[] = [
   },
   {
     file: "jd-white-building-01.jpg",
+    alt: "White multi-storey house with dark balcony railings",
     width: 900,
     height: 1200,
     featured: true,
@@ -205,7 +243,13 @@ export const GALLERY: GalleryEntry[] = [
     height: 1200,
   },
   { file: "jd-materials-01.jpg", caption: "Paints and rollers on site", width: 900, height: 1200 },
-  { file: "asian-paints-apcolite.jpg", width: 418, height: 484, contain: true },
+  {
+    file: "asian-paints-apcolite.jpg",
+    alt: "Asian Paints Apcolite premium emulsion paint tin",
+    width: 418,
+    height: 484,
+    contain: true,
+  },
   {
     file: "local-scaffold-painter-01.jpg",
     caption:
@@ -221,18 +265,59 @@ export interface ClipEntry {
   file: string;
   poster: string;
   caption: string;
+  width: number;
+  height: number;
+  seconds: number;
 }
 
 export const CLIPS: ClipEntry[] = [
   {
+    file: "wall-roller-clip.mp4",
+    poster: "wall-roller-poster.jpg",
+    caption: "Wall painting beside an interior window",
+    width: 576,
+    height: 1024,
+    seconds: 16,
+  },
+  {
+    file: "cabinet-detail-brushwork-clip.mp4",
+    poster: "cabinet-detail-brushwork-poster.jpg",
+    caption: "Brushwork on a decorative cabinet panel",
+    width: 576,
+    height: 1024,
+    seconds: 20,
+  },
+  {
+    file: "wardrobe-walkthrough-clip.mp4",
+    poster: "wardrobe-walkthrough-poster.jpg",
+    caption: "Wardrobe doors, drawers and illuminated shelves",
+    width: 576,
+    height: 1024,
+    seconds: 22,
+  },
+  {
+    file: "ceiling-roller-clip.mp4",
+    poster: "ceiling-roller-poster.jpg",
+    caption: "Ceiling painting with an extension roller",
+    width: 576,
+    height: 1024,
+    seconds: 16,
+  },
+  {
     file: "ceiling-painting-clip.mp4",
     poster: "ceiling-painting-poster.jpg",
     caption: "New building, Birla wall care putty being applied",
+    width: 480,
+    height: 864,
+    seconds: 12,
   },
   {
     file: "wood-polish-clip.mp4",
     poster: "wood-polish-poster.jpg",
     caption: "Masking glass before polish, Jay",
+    width: 480,
+    height: 864,
+    seconds: 12,
   },
 ];
 

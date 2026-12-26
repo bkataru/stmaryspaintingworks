@@ -14,6 +14,7 @@ Open Graph image.
 
 - Node >= 22.23.4 (required by Astro 7), npm >= 9.6.5
 - Python 3 with Pillow (`PIL`) for the image and brand-asset scripts
+- FFmpeg (including `ffprobe`) to prepare and inspect video excerpts
 - Wrangler, used on demand through `npx` for deployment (no global install needed)
 
 ## Build and deploy
@@ -82,8 +83,9 @@ with `site.ts`.
 `<slug>-720.webp`, aspect preserved). The ladder rungs feed the `srcset` and
 `sizes` on grid tiles, featured images and the hero, with the JPEG as the
 `<img src>` fallback. WebP is used unconditionally through `<source>`; the
-script aborts on a 0-byte variant. Never place a `.webp` file in
-`public/gallery/` — the weight check fails on strays there.
+script aborts on a 0-byte variant. Pass JPEG filenames to regenerate only those
+images, for example `python scripts/make-webp.py painter-patterned-wardrobe.jpg`.
+Never place a `.webp` file in `public/gallery/` — the weight check fails on strays there.
 
 ## Regenerating brand assets
 
@@ -107,6 +109,24 @@ budget.
    `src/data/site.ts`, with an accurate caption.
 4. Run `python scripts/make-webp.py` to rebuild `public/gallery-webp/`.
 5. Rebuild and run the weight check.
+
+## Preparing Jay’s project media
+
+`assets/originals/` contains the owner-supplied source photos and videos. These
+local inputs are gitignored and are never modified by the export scripts.
+`python scripts/make-project-media.py` exports the curated selection; `--photos`
+or `--clips` limits regeneration to one media type. The explicit source mappings
+and excerpt times are in that script. After exporting photos, regenerate their
+WebP ladders with `scripts/make-webp.py`.
+
+The gallery has 23 photos, plus the separate hero portrait. Photos keep their
+full proportions; landscape views are not cropped into portrait frames. Six
+short videos use native controls, silent audio-free MP4 files and `preload="none"`.
+The four newer excerpts show wall rolling, ceiling rolling, decorative brushwork
+and a wardrobe walkthrough. Captions describe visible work, not assumed paint
+brands, materials, locations or completion status. Duplicate uploads, overlapping
+panel views, hazy reserve footage and the notebook drawing stay out of the public
+selection; their originals are kept.
 
 ## Notes
 
